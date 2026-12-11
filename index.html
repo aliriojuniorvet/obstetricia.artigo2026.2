@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obstetrícia Veterinária – Envio do Artigo</title>
+<style>
+  :root { --navy:#1B2A56; --gold:#C9A227; --ice:#E7ECF7; --ink:#1d2433; --line:#cfd6e6; --ok:#1f7a4d; --err:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ice); color:var(--ink); font-family:Calibri,"Segoe UI",system-ui,sans-serif; line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:28px 20px 24px; border-bottom:4px solid var(--gold); }
+  header .wrap { max-width:720px; margin:0 auto; }
+  header small { letter-spacing:.08em; text-transform:uppercase; color:#d9c36a; font-weight:600; }
+  h1 { font-family:Cambria,Georgia,serif; font-size:1.7rem; margin:.2rem 0 0; line-height:1.25; }
+  main { max-width:720px; margin:0 auto; padding:22px 16px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:18px; box-shadow:0 1px 3px rgba(27,42,86,.06); }
+  h2 { font-family:Cambria,Georgia,serif; color:var(--navy); font-size:1.15rem; margin:0 0 .6rem; }
+  .aviso { border-left:5px solid var(--gold); background:#fff9e6; }
+  .aviso ul { margin:.4rem 0 0 1.1rem; padding:0; }
+  .aviso li { margin:.25rem 0; }
+  a.btn, button { display:inline-block; border:0; border-radius:8px; padding:12px 20px; font-size:1rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  a.btn { background:var(--navy); color:#fff; }
+  a.btn:hover, button:hover:not(:disabled) { filter:brightness(1.15); }
+  button { background:var(--gold); color:#1a1a1a; width:100%; margin-top:6px; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  label { display:block; font-weight:700; margin:14px 0 6px; color:var(--navy); }
+  input[type=text] { width:100%; padding:12px; font-size:1rem; border:1px solid var(--line); border-radius:8px; }
+  input[type=text]:focus { outline:2px solid var(--gold); border-color:var(--gold); }
+  .turmas { display:flex; gap:10px; }
+  .turmas label { flex:1; margin:0; font-weight:600; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:12px; cursor:pointer; display:flex; align-items:center; gap:8px; }
+  .turmas input { accent-color:var(--navy); }
+  .turmas label:has(input:checked) { border-color:var(--navy); background:var(--ice); }
+  .drop { border:2px dashed var(--line); border-radius:10px; padding:22px 14px; text-align:center; background:#fafbfe; }
+  .drop input { max-width:100%; }
+  .hint { font-size:.88rem; color:#556; margin-top:6px; }
+  ul.files { list-style:none; margin:10px 0 0; padding:0; }
+  ul.files li { display:flex; justify-content:space-between; gap:10px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-top:6px; font-size:.93rem; background:#fff; }
+  ul.files li span.st { white-space:nowrap; font-weight:600; }
+  .st.ok { color:var(--ok); } .st.err { color:var(--err); }
+  #msg { margin-top:14px; padding:12px 14px; border-radius:8px; display:none; font-weight:600; }
+  #msg.ok { display:block; background:#e6f4ec; color:var(--ok); }
+  #msg.err { display:block; background:#fdecea; color:var(--err); }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  footer { text-align:center; color:#667; font-size:.85rem; padding-bottom:30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <small>UNINASSAU</small>
+    <h1>Obstetrícia Veterinária<br>Envio da atividade do artigo (visto)</h1>
+  </div>
+</header>
+
+<main>
+  <section class="card aviso">
+    <h2>⚠️ Leia antes de enviar</h2>
+    <ul>
+      <li>A atividade do artigo deve ser <strong>feita à mão (manuscrita)</strong>, com letra legível.</li>
+      <li>Depois, <strong>escaneie</strong> as folhas e envie aqui, <strong>de preferência em PDF</strong> (um único arquivo com todas as páginas).</li>
+      <li>Se não for possível, envie <strong>fotos/imagens</strong> (JPG ou PNG) – uma por página, bem enquadradas e com boa iluminação.</li>
+      <li>Identifique-se com seu <strong>nome completo</strong>: seus arquivos ficam numa pasta com o seu nome.</li>
+      <li>Atividades digitadas ou geradas por inteligência artificial não serão aceitas.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Envie sua atividade</h2>
+    <form id="form" novalidate>
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" name="nome" autocomplete="name" maxlength="80" placeholder="Ex.: Maria da Silva Souza" required>
+
+      <input type="hidden" name="turma" value="Noturno">
+
+      <label for="arquivos">Arquivo(s) da atividade</label>
+      <div class="drop">
+        <input type="file" id="arquivos" accept="application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple>
+        <div class="hint">PDF (preferencial) ou imagens. Até 15 MB por arquivo.</div>
+      </div>
+      <ul class="files" id="lista"></ul>
+
+      <!-- campo isca contra robôs -->
+      <div class="hp" aria-hidden="true"><label>Site <input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
+
+      <button type="submit" id="enviar">Enviar atividade</button>
+      <div id="msg" role="status"></div>
+    </form>
+  </section>
+</main>
+<footer>Prof. Mv. Esp. José Alírio S. O. Júnior</footer>
+
+<script>
+// URL do Aplicativo da Web (Google Apps Script) que grava os envios no Drive
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxq1_4sUe0t3Sw6BKBe2l1Vgi-Hh23KAcOpNiLT8xaGqR8BNh1At1YiU6FoT7tDhNVGXg/exec";
+
+const MAX_BYTES = 15 * 1024 * 1024;
+const OK_TYPES = ["application/pdf","image/jpeg","image/png","image/webp","image/heic","image/heif"];
+const $ = (id) => document.getElementById(id);
+let escolhidos = [];
+
+function fmt(n){ return n > 1048576 ? (n/1048576).toFixed(1)+" MB" : Math.max(1,Math.round(n/1024))+" KB"; }
+function msg(txt, tipo){ const m=$("msg"); m.textContent=txt; m.className=tipo; }
+
+function tipoDe(f){
+  if (f.type) return f.type.toLowerCase();
+  const e = f.name.toLowerCase().split(".").pop();
+  return {pdf:"application/pdf",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",heic:"image/heic",heif:"image/heif"}[e] || "";
+}
+
+function desenhaLista(status = {}){
+  $("lista").innerHTML = escolhidos.map((f,i) => {
+    const s = status[i];
+    const st = s ? `<span class="st ${s.cls}">${s.txt}</span>` : `<span class="st">${fmt(f.size)}</span>`;
+    return `<li><span>${f.name.replace(/</g,"&lt;")}</span>${st}</li>`;
+  }).join("");
+}
+
+$("arquivos").addEventListener("change", (e) => {
+  escolhidos = Array.from(e.target.files);
+  desenhaLista();
+  msg("", "");
+});
+
+// Reduz fotos grandes (JPG/PNG) para acelerar o envio, sem perder a legibilidade
+function comprimeImagem(file){
+  return new Promise((resolve) => {
+    const t = tipoDe(file);
+    if (!/^image\/(jpeg|png|webp)$/.test(t) || file.size < 1.5*1048576) return resolve(file);
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 2200, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      const ctx = c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob((b) => resolve(b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/,"")+".jpg", {type:"image/jpeg"}) : file), "image/jpeg", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
+function paraBase64(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1]);
+    r.onerror = () => reject(new Error("Falha ao ler o arquivo."));
+    r.readAsDataURL(file);
+  });
+}
+
+async function enviaUm(file, nome, turma){
+  const payload = { nome, turma, filename: file.name, mimeType: tipoDe(file), data: await paraBase64(file), site: $("site").value };
+  // text/plain evita a requisição de pré-verificação (CORS) com o Apps Script
+  const r = await fetch(SCRIPT_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erro || "Erro ao enviar.");
+}
+
+$("form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const nome = $("nome").value.trim().replace(/\s+/g," ");
+  const turma = 'Noturno';
+
+  if (nome.split(" ").length < 2) return msg("Informe seu nome completo (nome e sobrenome).", "err");
+  if (!escolhidos.length) return msg("Anexe o arquivo da atividade (PDF ou imagem).", "err");
+  for (const f of escolhidos){
+    if (!OK_TYPES.includes(tipoDe(f))) return msg(`"${f.name}" não é PDF nem imagem.`, "err");
+  }
+  if (SCRIPT_URL.includes("COLE_AQUI")) return msg("Página ainda não configurada (falta a URL do Apps Script).", "err");
+
+  $("enviar").disabled = true; msg("Enviando… não feche esta página.", "ok");
+  const status = {}; let falhas = 0;
+  for (let i = 0; i < escolhidos.length; i++){
+    status[i] = { cls:"", txt:"enviando…" }; desenhaLista(status);
+    try {
+      const f = await comprimeImagem(escolhidos[i]);
+      if (f.size > MAX_BYTES) throw new Error("maior que 15 MB");
+      await enviaUm(f, nome, turma);
+      status[i] = { cls:"ok", txt:"✔ enviado" };
+    } catch (e) {
+      falhas++; status[i] = { cls:"err", txt:"✖ falhou" }; console.error(e);
+    }
+    desenhaLista(status);
+  }
+  $("enviar").disabled = false;
+  if (!falhas){ msg("Atividade enviada com sucesso! Guarde o original manuscrito.", "ok"); $("form").reset(); }
+  else msg(`${falhas} arquivo(s) não foram enviados. Verifique o tamanho e conexão e tente novamente apenas com eles.`, "err");
+});
+</script>
+</body>
+</html>
